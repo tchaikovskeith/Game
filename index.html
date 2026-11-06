@@ -3,267 +3,854 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e3f2d7">
+  <meta name="theme-color" content="#e9f4e1">
   <title>Game 3 · Collect the Butterflies | DX Learning Quest</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #19372c; --sub: #527265; --line: #dce9df;
-      --forest: #1c6548; --forest-dark: #124b36;
-      --paper: #fffefa; --leaf: #6cb58c;
-      --shadow: 0 18px 45px rgba(32, 85, 56, .09);
+      --ink: #1e3d31;
+      --sub: #5f7f71;
+      --forest: #1f6a4c;
+      --forest-dark: #155139;
+      --leaf: #6cb48b;
+      --line: #d9e7db;
+      --paper: #fffef9;
+      --mint: #edf6ea;
+      --shadow: 0 22px 60px rgba(29, 78, 54, 0.10);
+      --radius: 26px;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: radial-gradient(circle at 8% 10%, #eaf8e9, transparent 32%), radial-gradient(circle at 92% 60%, #e5f2e8, transparent 28%), #f7faf4; color: var(--ink); }
-    button { font: inherit; }
-    .app { max-width: 1170px; margin: 0 auto; padding: 26px 24px 62px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
-    .eyebrow { color: var(--forest); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 850; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
-    .brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 13px; background: #e0f2e4; font-size: 18px; }
-    .counter { display: flex; align-items: center; gap: 9px; border: 1px solid #d5e7d8; padding: 8px 13px; background: rgba(255,255,255,.75); border-radius: 99px; color: var(--forest-dark); font-weight: 750; font-size: 13px; }
-    header.intro { text-align: center; margin-bottom: 17px; }
-    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 4.9vw, 56px); letter-spacing: -.045em; font-weight: 650; line-height: 1.06; margin: 9px 0 13px; }
-    header.intro p { max-width: 630px; margin: auto; color: var(--sub); font-size: 15px; line-height: 1.65; }
-    .progress-panel { margin: 23px auto 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 940px; }
-    .progress-caption { font-size: 12px; color: #557166; font-weight: 700; }
-    .progress-caption strong { color: var(--forest-dark); }
-    .progress-track { background: #d9eadd; width: min(34vw, 315px); height: 9px; border-radius: 100px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg,#60ac83,#237f57); transition: width .65s ease; border-radius: inherit; }
-    .scene-card { overflow: hidden; background: #dff3e9; border: 1px solid #c9e7d7; border-radius: 27px; box-shadow: var(--shadow); position: relative; }
-    .scene { position: relative; width: 100%; aspect-ratio: 1000 / 425; overflow: hidden; background: radial-gradient(ellipse at 50% 12%, #faffed 0%, #ecf9ed 40%, #d5efdd 85%); }
-    .scene > svg { display:block; width: 100%; height: 100%; }
-    .scene-title { position:absolute; z-index: 3; bottom: 7%; left: 5%; font-family: Georgia,serif; font-size: clamp(15px,2.1vw,23px); font-style: italic; color: #225f45; text-shadow: 0 1px 1px #e6f8eb; }
-    .sky-sparkle { opacity: .5; }
-    .arch-shadow { fill:none; stroke:#6c9f79; stroke-width:29; stroke-linecap:round; opacity:.12; }
-    .arch-stem { fill:none; stroke:#527f5d; stroke-width:19; stroke-linecap:round; }
-    .arch-vine { fill:none; stroke:#79ab72; stroke-width:10; stroke-linecap:round; }
-    .arch-highlight { fill:none; stroke:#b0d19b; stroke-width:3; stroke-linecap:round; opacity:.7; }
-    .leaf { fill:#75ad71; stroke:#4c905b; stroke-width:1; } .leaf:nth-child(even) { fill:#99c387; }
-    .plant { transform-box: fill-box; }
-    .bud-stem { fill:none; stroke:#427e53; stroke-width:5; stroke-linecap:round; }
-    .closed-bud { transition: transform .75s ease, opacity .55s ease; transform-origin:center bottom; }
-    .bloom { opacity:0; transform:scale(.12) rotate(-11deg); transform-origin: center 22px; transition: transform 1s cubic-bezier(.19,1.4,.38,1), opacity .3s ease; }
-    .plant.bloomed .closed-bud { opacity:0; transform:scale(.1); }
-    .plant.bloomed .bloom { opacity:1; transform:scale(1) rotate(0); }
-    .flier { width: clamp(39px, 6.1vw, 70px); height: clamp(39px, 6.1vw, 70px); position: absolute; left: var(--x); top: var(--y); z-index: 2; transform: translate(-50%, -50%); transition: left 1.15s cubic-bezier(.21,.82,.3,1), top 1.15s cubic-bezier(.21,.82,.3,1), filter .5s; pointer-events:none; filter:drop-shadow(0 4px 3px rgba(46,97,64,.15)); }
-    .flier .flutter { width: 100%; height: 100%; display: block; animation: floaty var(--speed,3.5s) ease-in-out infinite alternate; }
-    .flier .wings { transform-origin: center; animation: wing-flap .4s ease-in-out infinite alternate; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(227, 246, 225, 0.95), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(234, 246, 227, 0.9), transparent 22%),
+        linear-gradient(180deg, #f7fbf4 0%, #eef7ec 100%);
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .app {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 18px 36px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--forest-dark);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #e4f3e6;
+      font-size: 18px;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid #d6e8d8;
+      color: var(--forest-dark);
+      font-size: 13px;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .panel {
+      background: rgba(255,255,255,.88);
+      border: 1px solid #dbe9dd;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* LEFT: GARDEN */
+    .garden-panel {
+      background: linear-gradient(180deg, #eff9eb 0%, #e6f4e7 100%);
+      position: relative;
+    }
+    .garden-header {
+      padding: 22px 22px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--forest);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .garden-header h1 {
+      margin: 0;
+      font: 700 clamp(28px, 4.3vw, 48px)/1.02 Georgia, "Times New Roman", serif;
+      letter-spacing: -.045em;
+    }
+    .garden-header p {
+      margin: 10px 0 0;
+      color: var(--sub);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+    .collection-chip {
+      min-width: 170px;
+      justify-content: center;
+      background: rgba(255,255,255,.92);
+    }
+    .garden-scene {
+      position: relative;
+      min-height: 680px;
+      padding: 8px 22px 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,.72), transparent 25%),
+        linear-gradient(180deg, #eff9e7 0%, #d9efd9 68%, #c6e4be 100%);
+    }
+    .sun {
+      position: absolute;
+      right: 48px;
+      top: 34px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffce8 0%, #ffe98f 42%, #ffd45f 72%, #ffc84d 100%);
+      box-shadow: 0 0 0 14px rgba(255, 219, 111, 0.14), 0 0 44px rgba(255, 224, 127, 0.4);
+    }
+    .sun::before, .sun::after {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 214, 79, 0.25);
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,.8);
+      border-radius: 999px;
+      height: 20px;
+      width: 92px;
+      box-shadow: 22px -10px 0 6px rgba(255,255,255,.78), 48px 0 0 0 rgba(255,255,255,.72);
+      opacity: .72;
+    }
+    .cloud.c1 { left: 40px; top: 60px; }
+    .cloud.c2 { left: 220px; top: 120px; transform: scale(.8); opacity: .6; }
+    .cloud.c3 { right: 180px; top: 150px; transform: scale(.9); }
+    .hill {
+      position: absolute;
+      left: -8%;
+      bottom: 0;
+      width: 118%;
+      height: 210px;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, #b6dca6 0%, #8bc07f 100%);
+      box-shadow: inset 0 20px 50px rgba(255,255,255,.14);
+    }
+    .hill.back {
+      bottom: 90px;
+      left: -2%;
+      width: 72%;
+      height: 120px;
+      background: linear-gradient(180deg, #d8ecc8 0%, #bbdbab 100%);
+      opacity: .95;
+    }
+    .hill.back.two {
+      left: auto;
+      right: -8%;
+      width: 58%;
+      bottom: 108px;
+      height: 110px;
+    }
+    .arch-wrap {
+      position: absolute;
+      inset: 110px 28px 90px 28px;
+      pointer-events: none;
+    }
+    .arch-wrap svg { width: 100%; height: 100%; display: block; }
+    .scene-title {
+      position: absolute;
+      left: 28px;
+      top: 18px;
+      z-index: 3;
+      color: #245941;
+      font: italic 600 clamp(15px, 1.6vw, 22px)/1.2 Georgia, serif;
+      text-shadow: 0 1px 0 rgba(255,255,255,.65);
+    }
+    .ground-flowers {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 170px;
+      pointer-events: none;
+    }
+    .mini-flower {
+      position: absolute;
+      bottom: var(--y);
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      transform: translateX(-50%);
+    }
+    .mini-flower::before,
+    .mini-flower::after {
+      content: "";
+      position: absolute;
+    }
+    .mini-flower::before {
+      left: calc(50% - 2px);
+      bottom: -18px;
+      width: 4px;
+      height: 22px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #5a955d 0%, #356c43 100%);
+    }
+    .mini-flower::after {
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #f9f1b2 0 18%, transparent 19%),
+        radial-gradient(circle at 50% 0, var(--petal) 0 38%, transparent 39%),
+        radial-gradient(circle at 100% 50%, var(--petal) 0 38%, transparent 39%),
+        radial-gradient(circle at 50% 100%, var(--petal) 0 38%, transparent 39%),
+        radial-gradient(circle at 0 50%, var(--petal) 0 38%, transparent 39%);
+      filter: drop-shadow(0 5px 5px rgba(53,108,67,.08));
+    }
+    .scene-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .butterfly-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .flier {
+      width: clamp(48px, 5vw, 72px);
+      height: clamp(48px, 5vw, 72px);
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      transition: left 1s cubic-bezier(.2,.86,.34,1), top 1s cubic-bezier(.2,.86,.34,1), filter .4s;
+      filter: drop-shadow(0 5px 10px rgba(44, 91, 61, .12));
+    }
+    .flier .flutter { width: 100%; height: 100%; display: block; animation: floaty var(--speed, 3.5s) ease-in-out infinite alternate; }
+    .flier .wings { transform-origin: center; animation: flap .36s ease-in-out infinite alternate; }
     .flier.landed .flutter { animation: none; }
-    .flier.landed .wings { animation-duration: 1.2s; }
-    .flier.landed { filter:drop-shadow(0 3px 4px rgba(24,84,56,.18)); }
-    @keyframes floaty { 0% { transform:translate(-8px,2px) rotate(-12deg); } 50%{transform:translate(6px,-9px) rotate(4deg)} 100%{ transform:translate(12px,1px) rotate(9deg); } }
-    @keyframes wing-flap { from {transform: scaleX(.62)} to {transform:scaleX(1)} }
-    .garden-footer { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 19px; background:#fffdfa; padding:14px 15px; border-top:1px solid #dfebdb; }
-    .legend { display:inline-flex; align-items:center; gap:7px; color:#557065; font-size:12px; font-weight:700; white-space:nowrap; }
-    .legend .dot { width:10px;height:10px;border-radius:50%;background:var(--skill-color); box-shadow:0 0 0 3px color-mix(in srgb,var(--skill-color) 18%,white); }
-    .legend.collected { color:#1e6847; } .legend .check { display:none; font-size:12px; } .legend.collected .check { display:inline; }
-    .game-card { max-width: 940px; margin: 23px auto 0; border-radius: 24px; border:1px solid var(--line); background:rgba(255,255,255,.95); box-shadow: var(--shadow); padding: clamp(20px,4vw,34px); }
-    .round-top { display:flex; justify-content:space-between; gap:15px; align-items:center; margin-bottom:17px; }
-    .round-pill { background:#e8f5e7; color:#237047; padding:6px 11px; border-radius:40px; font-size:11px; font-weight:850; letter-spacing:.07em; text-transform:uppercase; }
-    .helper {color:#7b9387; font-size:12px; font-weight:650;}
-    .scenario { font-family: Georgia,serif; font-size:clamp(21px,3vw,28px); line-height:1.32; margin:2px 0 9px; letter-spacing:-.018em; }
-    .instruction { color:#648072; margin:0 0 23px; font-size:13px; line-height:1.6; }
-    .choices { display:grid; grid-template-columns:1fr 1fr; gap:27px; }
-    .choices h3 { margin:0 0 11px; font-size:13px; color:#365d4b; display:flex; align-items:center; gap:8px; }
-    .step { width:24px;height:24px;border-radius:50%;background:#e6f1e7;display:grid;place-items:center;font-size:11px; color:#30694a; }
-    .option-wrap { display:flex; flex-wrap:wrap; gap:8px; }
-    .option { text-align:left; border-radius:12px; border:1.5px solid #d9e7dc; background:white; padding:10px 13px; color:#3b5d4d; font-size:13px; font-weight:700; cursor:pointer; transition:background .15s,border-color .15s,transform .15s; min-height:40px; }
-    .option:hover:not(:disabled) { transform:translateY(-1px); border-color:#87bda0; background:#f5faf4; }
-    .option[aria-pressed="true"] { border-color:#287d53; color:#216945; background:#e9f6ed; box-shadow: inset 0 0 0 1px #287d53; }
-    .option.skill { display:inline-flex; align-items:center; gap:8px; }
-    .option.skill .dot { width:9px;height:9px;border-radius:50%;background:var(--skill-color); flex:0 0 auto; }
-    button:focus-visible { outline:3px solid #dfad48; outline-offset:3px; }
-    .action-bar { margin-top:25px; padding-top:17px; border-top:1px solid #e8eee6; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    .selection-hint { color:#7a9483; font-size:12px; }
-    .primary { display:inline-flex; justify-content:center; align-items:center; gap:10px; border:0; background:var(--forest); color:#fff; border-radius:13px; padding:13px 22px; font-weight:780; font-size:13px; cursor:pointer; transition:background .2s,transform .15s; }
-    .primary:hover:not(:disabled) { background:var(--forest-dark); transform:translateY(-1px); }
-    .primary:disabled { cursor:not-allowed; background:#a9c2b0; }
-    .feedback { margin-top:19px; padding:18px 19px; border-radius:16px; border:1px solid #c5e7d1; background:#f1fbf3; display:none; }
-    .feedback.wrong { border-color:#f3dabc; background:#fff9ef; }
-    .feedback.visible { display:block; animation: show-up .3s ease-out; }
-    @keyframes show-up { from {opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
-    .feedback-heading { display:flex; gap:9px; align-items:center; font-size:15px; font-weight:850; color:#246f4a; margin-bottom:6px; }
-    .feedback.wrong .feedback-heading { color:#956225; }
-    .feedback p {margin:5px 0;color:#466c58;font-size:13px;line-height:1.7; }
-    .feedback.wrong p {color:#815f3a;}
-    .pair {display:inline-block; background:#fff; border:1px solid #d7e8d8; padding:5px 9px; border-radius:8px; margin:4px 0; font-size:12px; font-weight:850;color:#286b4a;}
-    .feedback.wrong .pair { border-color:#f0dfc2;color:#915f2a; }
-    .feedback-bottom { display:flex; justify-content:flex-end; margin-top:12px; }
-    .final { text-align:center; display:none; max-width:560px; margin:auto; padding:23px 0 14px; }
-    .final.visible { display:block; }
-    .final .medallion { display:inline-grid; place-items:center; font-size:40px; height:83px; width:83px; background:#eff8e9; border-radius:50%; }
-    .final h2 {font: 650 33px Georgia,serif; margin:16px 0 10px; letter-spacing:-.03em;}
-    .final p {color:#678173; line-height:1.7;}
-    .final .score {font-size:31px;font-weight:850;color:#226846;margin:19px 0;}
-    .fine-print { text-align:center; font-size:11px; color:#83a08d; margin:20px auto 0; }
-    [hidden] { display:none!important; }
-    @media(max-width:720px) { .app{padding:18px 12px 45px} .topbar{margin-bottom:20px} .brand{font-size:11px} .scene-card{border-radius:20px} .scene{aspect-ratio: 1000 / 540;} .scene svg{height:100%;} .choices{grid-template-columns:1fr; gap:19px;} .game-card{margin-top:14px;border-radius:18px;} .scene-title{bottom:8%;} .garden-footer{gap:8px 13px;} .legend{font-size:11px;} .progress-panel{padding:0 5px;} .round-top{align-items:start;} .helper{max-width:100px;text-align:right;} .action-bar{align-items:stretch;flex-direction:column;} .primary{width:100%;} .feedback-bottom .primary{width:100%;} }
-    /* Garden edition: seasonal palette, readable controls and botanical textures. */
-    :root { --ink:#204735; --sub:#607a62; --forest:#2e6e46; --forest-dark:#235737; --line:#cfe2c8; --shadow:0 24px 60px rgba(40,87,51,.11); }
-    body { background:radial-gradient(circle at 12% 12%,#fff7d3 0,transparent 26%),radial-gradient(circle at 90% 33%,#d9edcc 0,transparent 31%),linear-gradient(180deg,#e9f5e3 0%,#f8f8e9 100%); }
-    .app {max-width:1190px; padding-top:21px;}
-    .topbar {border:1px solid #c6ddc0; border-radius:23px; padding:11px 17px; background:rgba(255,254,244,.84); box-shadow:0 5px 25px rgba(45,102,67,.06); }
-    .brand-mark {background:#e5f2d1; border-radius:50%; box-shadow:0 0 0 2px #fff9e4 inset; }
-    .session-stats {display:flex; align-items:center; flex-wrap:wrap; justify-content:end; gap:10px;}
-    .counter {background:#f5f9ed; border-color:#c9e0b7;}
-    .timer {font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:9px; border:1px solid #bdd9c3; color:#295c3c; background:#eaf6e6; padding:8px 13px; border-radius:99px; font-weight:900; letter-spacing:.04em; font-size:15px; min-width:110px; justify-content:center;}
-    .timer svg {width:17px;height:17px; flex:0 0 auto;}
-    .timer.warning {background:#fff0d4;color:#9f5f25;border-color:#efc98d;}
-    .timer.critical {background:#ffe9e2;color:#b33f35;border-color:#f4b7ad;animation:timerPulse 1s ease-in-out infinite alternate;}
-    @keyframes timerPulse {to{box-shadow:0 0 0 5px rgba(209,82,68,.10)}}
-    header.intro {position:relative; padding:19px 10px 4px;}
-    header.intro h1 {color:#285239; font-size:clamp(38px,5.5vw,64px); text-shadow:0 2px 0 rgba(255,255,255,.7);}
-    header.intro::before,header.intro::after{content:'✿'; position:absolute; top:34px; font-size:32px;color:#f0a8b5; opacity:.74;}
-    header.intro::before {left:8%; transform:rotate(-18deg)}
-    header.intro::after {right:8%; color:#e8bc60;transform:rotate(17deg)}
-    .eyebrow {color:#8b7d3e; letter-spacing:.22em;}
-    .progress-panel {background:#fffdf4; border:1px solid #e3e9cf; border-radius:16px; padding:12px 16px; max-width:none; margin:18px auto 16px;}
-    .progress-track {background:#e5ead3;height:11px;}
-    .scene-card {border:5px solid #fffcf1; outline:1px solid #b7d3a9; border-radius:30px; box-shadow:0 18px 44px rgba(40,93,49,.13);}
-    .scene {background:linear-gradient(180deg,#c9e9f0 0%,#edf8d9 54%,#b9d5a0 100%);}
-    .scene-title {font-size:clamp(14px,2.1vw,21px); bottom:6%; padding:7px 13px; background:rgba(255,253,234,.84); border:1px solid #e6ebd0; border-radius:99px; text-shadow:none; color:#426c43;}
-    .arch-stem{stroke:#5b7650;stroke-width:21;}
-    .arch-vine{stroke:#4d9154;stroke-width:12;}
-    .leaf {fill:#63a765;stroke:#4a8551;} .leaf:nth-child(even){fill:#b1d57f;}
-    .garden-footer {background:#fefdf3; border-color:#d7e7c5; gap:9px 16px;}
-    .legend {background:#f3f8e9; padding:7px 10px; border-radius:99px; color:#466a4d;}
-    .legend.collected {background:#e1f2d6; box-shadow:inset 0 0 0 1px #c2deae;}
-    .game-card {max-width:100%; border:1px solid #dbdfc7; border-radius:25px; background:#fffdf5; box-shadow:0 18px 42px rgba(50,88,55,.08);}
-    .round-pill {background:#e7f2d6; color:#427143;}
-    .choices {gap:21px;}
-    .choices > section {background:#f6f8ec; border:1px solid #e2e8d1; border-radius:20px; padding:18px;}
-    .choices h3 {font-size:14px;}
-    .step {background:#dceacb;}
-    .option {border:1.5px solid #d6e3c9; border-radius:13px; background:#fffefa; min-height:46px; padding:11px 15px; box-shadow:0 3px 0 rgba(98,139,95,.08);}
-    .option:hover:not(:disabled) {background:#f0fae9; border-color:#7cae76; transform:translateY(-2px);}
-    .option[aria-pressed='true'] {background:#e1f3d9; border-color:#41844a; box-shadow:inset 0 0 0 1px #41844a;}
-    .primary {background:#2e7048; border-radius:13px; box-shadow:0 5px 0 #1f5034; min-height:47px;}
-    .primary:hover:not(:disabled) {background:#215e3a;}
-    .primary:disabled {box-shadow:none;}
-    .primary.secondary {border:1.5px solid #b9d6ac; background:#edf5e5; color:#235c39; box-shadow:0 4px 0 #cadfc0;}
-    .primary.secondary:hover:not(:disabled) {background:#e1f0d7;}
-    .ready-panel{text-align:center; max-width:630px; margin:0 auto; padding:10px 0 22px;}
-    .ready-illustration {font-size:46px; line-height:1.45; margin-bottom:4px;}
-    .ready-panel h2 {font:650 clamp(27px,4vw,38px) Georgia,serif; margin:6px 0 11px; color:#305f3d;}
-    .ready-panel p {line-height:1.75; color:#597461; font-size:14px; margin:0 auto 18px;}
-    .rules {display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:21px 0 25px; text-align:center;}
-    .rule {background:#f1f7e7; border:1px solid #dce8ca; border-radius:14px; padding:13px 8px; color:#4e6d52; font-size:12px; line-height:1.5;}
-    .rule strong {display:block; color:#2f653c; font-size:14px; margin-bottom:3px;}
-    .ready-panel .primary {min-width:215px; font-size:16px;}
-    .final .medallion{background:#f6ecd5;}
-    .final .score {font-size:37px;}
-    .final-actions {display:flex; justify-content:center; flex-wrap:wrap;gap:16px;margin:23px 0 9px;}
-    .final-actions .primary {min-width:195px;}
-    .score-note {font-size:13px; font-weight:800; color:#3e7550!important;}
-    .flowerbed-label {color:#789378; font-size:11px; text-align:center; margin-top:10px;}
-    @media(max-width:720px) { .app{padding:11px 10px 35px;} .topbar{padding:9px 10px;border-radius:16px;flex-wrap:wrap;} .brand{font-size:11px;} .session-stats {gap:6px;} .timer {min-width:91px;font-size:13px;padding:7px 9px;} .counter {font-size:11px;padding:7px 9px;} header.intro::before,header.intro::after{font-size:20px;top:16px;} header.intro::before{left:0}header.intro::after{right:0} .scene-card{border-width:3px;border-radius:21px;} .scene{aspect-ratio:1000/540;} .scene-title{bottom:5%;left:3%; font-size:12px;padding:5px 9px;} .progress-panel{padding:10px 12px;} .progress-caption{font-size:11px;} .choices>section{padding:14px;} .rule{font-size:11px;} .rule strong{font-size:12px;} .final-actions{flex-direction:column;} .final-actions .primary{width:100%;} }
-    @media(max-width:410px) {.brand{width:100%;justify-content:center}.session-stats{width:100%;justify-content:space-between}.rules{grid-template-columns:1fr;}.rule{padding:9px}.rule strong{display:inline;margin-right:6px}.garden-footer{gap:6px}.legend{padding:5px 7px;font-size:10px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    .flier.landed .wings { animation-duration: 1s; }
+    @keyframes floaty { 0% { transform: translate(-9px, 1px) rotate(-10deg); } 50% { transform: translate(4px, -10px) rotate(2deg); } 100% { transform: translate(10px, 0) rotate(9deg); } }
+    @keyframes flap { from { transform: scaleX(.64); } to { transform: scaleX(1); } }
+    .plants {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .plant {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 104px;
+      height: 170px;
+      transform: translate(-50%, -50%);
+    }
+    .plant svg { width: 100%; height: 100%; display: block; }
+    .closed-bud { transition: transform .7s ease, opacity .45s ease; transform-origin: center bottom; }
+    .bloom { opacity: 0; transform: scale(.2) rotate(-10deg); transform-origin: center 70%; transition: opacity .25s ease, transform .9s cubic-bezier(.17, 1.26, .34, 1); }
+    .plant.bloomed .closed-bud { opacity: 0; transform: scale(.05); }
+    .plant.bloomed .bloom { opacity: 1; transform: scale(1) rotate(0); }
+    .legend {
+      border-top: 1px solid #d9eadb;
+      padding: 14px 18px 18px;
+      background: rgba(255,255,255,.72);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      justify-content: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid #deece0;
+      color: #577162;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .legend-item .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--skill-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--skill-color) 20%, white); }
+    .legend-item .check { display: none; color: var(--forest-dark); }
+    .legend-item.collected { color: var(--forest-dark); }
+    .legend-item.collected .check { display: inline; }
+
+    /* RIGHT: GAME */
+    .game-panel {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(251, 254, 249, .95) 100%);
+    }
+    .score-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mini-card {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfef9 100%);
+      padding: 14px 15px;
+      box-shadow: 0 10px 24px rgba(36, 76, 51, 0.06);
+    }
+    .mini-card .label {
+      display: block;
+      color: #698678;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .timer-display {
+      text-align: center;
+      border: 2px solid #d8e9db;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fcf5 100%);
+    }
+    .timer-display .time {
+      display: block;
+      font: 900 clamp(34px, 5vw, 52px)/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--forest-dark);
+      letter-spacing: .05em;
+    }
+    .timer-display.warn .time { color: #a8601e; }
+    .timer-display.danger .time { color: #a2362a; }
+    .player-card .value {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--forest-dark);
+      font-weight: 800;
+    }
+    .stack-card {
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.96);
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(30, 74, 49, 0.06);
+    }
+    .stack-card h2 {
+      margin: 0 0 10px;
+      font: 700 clamp(26px, 3vw, 34px)/1.06 Georgia, serif;
+      letter-spacing: -.03em;
+    }
+    .stack-card p, .support-copy {
+      margin: 0;
+      color: var(--sub);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #496958;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #d8e6da;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field input:focus-visible,
+    .field select:focus-visible,
+    .option:focus-visible,
+    .primary:focus-visible,
+    .secondary:focus-visible {
+      outline: 3px solid #e4b84d;
+      outline-offset: 3px;
+    }
+    .player-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #6b8a79;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .round-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #ebf6ec;
+      color: #216744;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+    .progress-track {
+      width: 170px;
+      height: 10px;
+      border-radius: 999px;
+      background: #ddeadd;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #69b381 0%, #2e8357 100%);
+      transition: width .5s ease;
+    }
+    .scenario {
+      margin: 8px 0 10px;
+      font: 700 clamp(21px, 2.6vw, 29px)/1.32 Georgia, serif;
+      letter-spacing: -.02em;
+    }
+    .instruction {
+      color: #6a8577;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .choice-group h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #355c4a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      background: #ebf4eb;
+      color: #275e40;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .option-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .option {
+      border: 1.5px solid #d8e6da;
+      background: #fff;
+      color: #3b5c4d;
+      border-radius: 14px;
+      min-height: 42px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      text-align: left;
+    }
+    .option:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #f7fcf6;
+      border-color: #8ebfa0;
+    }
+    .option[aria-pressed="true"] {
+      background: #eaf7ee;
+      border-color: #2d7f54;
+      box-shadow: inset 0 0 0 1px #2d7f54;
+      color: #1f6947;
+    }
+    .option.skill { display: inline-flex; align-items: center; gap: 8px; }
+    .option.skill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--skill-color); }
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e7eee8;
+      flex-wrap: wrap;
+    }
+    .selection-hint {
+      color: #758f81;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 18px;
+    }
+    .primary, .secondary {
+      border: 0;
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 12px 18px;
+      font-weight: 900;
+      letter-spacing: .01em;
+      transition: transform .15s ease, background .15s ease, filter .15s ease;
+    }
+    .primary {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 12px 20px rgba(27, 98, 67, 0.16);
+    }
+    .primary:hover:not(:disabled), .secondary:hover:not(:disabled) { transform: translateY(-1px); }
+    .primary:disabled { background: #aac7b1; cursor: not-allowed; box-shadow: none; }
+    .secondary {
+      background: #eef6ef;
+      color: var(--forest-dark);
+      border: 1px solid #d6e7d8;
+    }
+    .feedback {
+      display: none;
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid #cfe6d3;
+      background: #f2fbf4;
+    }
+    .feedback.visible { display: block; }
+    .feedback.wrong {
+      border-color: #eadac1;
+      background: #fff9f1;
+    }
+    .feedback-heading {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #246b49;
+    }
+    .feedback.wrong .feedback-heading { color: #936126; }
+    .pair {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.95);
+      border: 1px solid #dce8de;
+      color: #236644;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .feedback.wrong .pair {
+      color: #8d5d26;
+      border-color: #ecdabc;
+    }
+    .feedback p {
+      margin: 0;
+      color: #4c6f5d;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .feedback-bottom {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+    .final-card {
+      text-align: center;
+    }
+    .final-medallion {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #eff8eb 0%, #dff0dd 100%);
+      font-size: 40px;
+    }
+    .score-line {
+      margin: 16px 0 8px;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--forest-dark);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 18px 0 6px;
+      text-align: left;
+    }
+    .summary-box {
+      border-radius: 16px;
+      padding: 12px 13px;
+      background: #f7fbf5;
+      border: 1px solid #dfebe1;
+    }
+    .summary-box .label { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #7b9283; font-weight: 900; display: block; margin-bottom: 5px; }
+    .summary-box strong { color: var(--forest-dark); font-size: 15px; }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .fine-print {
+      margin-top: 6px;
+      color: #829b8d;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.55;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .game-panel { position: static; }
+      .garden-scene { min-height: 560px; }
+    }
+    @media (max-width: 720px) {
+      .app { padding: 16px 12px 28px; }
+      .garden-scene { min-height: 460px; }
+      .garden-header { padding: 18px 16px 8px; }
+      .score-row, .summary-grid { grid-template-columns: 1fr; }
+      .action-bar, .button-row, .feedback-bottom { flex-direction: column; }
+      .primary, .secondary, .feedback-bottom .primary { width: 100%; }
+      .progress-top { align-items: start; }
+      .progress-track { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
   <main class="app">
     <div class="topbar">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">🌿</span> DX LEARNING QUEST</div>
-      <div class="session-stats">
-        <div class="timer" id="timer" role="timer" aria-label="Time remaining: three minutes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M9 2h6"/></svg><span id="time-value">03:00</span></div>
-        <div class="counter" aria-live="polite"><span aria-hidden="true">🦋</span> <span id="count">0</span> / 5 collected</div>
+      <div class="brand"><span class="brand-mark">🦋</span> DX LEARNING QUEST</div>
+      <div class="meta-row">
+        <div class="chip" id="player-chip">👤 Waiting for player details</div>
+        <div class="chip">🌼 Five flowers to bloom</div>
       </div>
     </div>
-    <header class="intro">
-      <span class="eyebrow">Game 03 · The garden of growth</span>
-      <h1>Collect the Butterflies</h1>
-      <p>Every workplace challenge needs two strengths. Match a digital transformation (Dx) skill with a soft skill, and bring the garden to life.</p>
-    </header>
-    <div class="progress-panel" role="group" aria-label="Game progress">
-      <span class="progress-caption"><strong id="progress-label">Ready to play</strong> · Grow your garden</span>
-      <div class="progress-track" role="progressbar" aria-label="Completed situations" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-    </div>
-    <section class="scene-card" aria-label="Garden arch with five butterflies and five budding calla lilies">
-      <div class="scene" id="scene">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 425" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An illustrated arch of green vines, with calla lily buds awaiting butterflies">
-          <defs>
-            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b1d6aa"/><stop offset="1" stop-color="#76ad7c"/></linearGradient>
-            <linearGradient id="flower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#fffdf0"/><stop offset="1" stop-color="#e5ead4"/></linearGradient>
-          </defs>
-          <circle cx="832" cy="85" r="52" fill="#fff7c8" opacity=".9"/>
-          <circle cx="832" cy="85" r="75" fill="#fff7c8" opacity=".21"/>
-          <path d="M0 294 Q166 193 326 292 T672 283 T1000 278 V425 H0Z" fill="#a8d0a0" opacity=".51"/>
-          <path d="M0 342 Q170 258 374 344 T777 313 T1000 345 V425 H0Z" fill="#83b985" opacity=".32"/>
-          <g fill="#ffffff" opacity=".5"><ellipse cx="176" cy="91" rx="79" ry="16"/><ellipse cx="212" cy="83" rx="37" ry="24"/><ellipse cx="605" cy="105" rx="56" ry="11"/><ellipse cx="630" cy="98" rx="29" ry="18"/></g>
-          <ellipse cx="500" cy="420" rx="580" ry="75" fill="url(#ground)" opacity=".48"/>
-          <g id="wildflowers-back"></g>
-          <g class="sky-sparkle" fill="#fff"><circle cx="130" cy="92" r="5"/><circle cx="870" cy="75" r="4"/><circle cx="570" cy="46" r="3"/><circle cx="364" cy="58" r="4"/><circle cx="730" cy="209" r="3"/></g>
-          <path d="M108 412 C107 215 205 68 420 51 C644 21 866 134 888 412" class="arch-shadow" transform="translate(0 7)"/>
-          <path d="M108 412 C107 215 205 68 420 51 C644 21 866 134 888 412" class="arch-stem"/>
-          <path d="M110 407 C117 207 221 90 430 58 C648 32 859 145 886 410" class="arch-vine"/>
-          <path d="M108 412 C107 215 205 68 420 51 C644 21 866 134 888 412" class="arch-highlight"/>
-          <g id="leaves"></g>
-          <g id="plants"></g>
-          <path d="M-5 412 Q160 369 290 417 T565 410 T1005 407 L1005 430 L-5 430 Z" fill="#8dbe88" opacity=".2"/>
-          <g fill="#87b67e" opacity=".4"><ellipse cx="78" cy="388" rx="30" ry="9"/><ellipse cx="911" cy="390" rx="27" ry="8"/><ellipse cx="500" cy="410" rx="215" ry="12"/></g>
-          <g id="wildflowers-front"></g>
-        </svg>
-        <div id="butterflies"></div>
-        <div class="scene-title">A garden grows with every right pair.</div>
-      </div>
-      <div class="garden-footer" id="legend" aria-label="Butterfly collection status"></div>
-    </section>
 
-    <section class="game-card" id="game-card" aria-label="Situation and skill matching game">
-      <div id="ready-panel" class="ready-panel">
-        <div class="ready-illustration" aria-hidden="true">🌻 🦋 🌸</div>
-        <span class="eyebrow">Your garden adventure begins here</span>
-        <h2>Ready to make your garden bloom?</h2>
-        <p>You have <strong>3 minutes</strong> to solve five workplace situations. Pair one Dx skill with one soft skill. Every correct match helps a butterfly land and a calla lily bloom!</p>
-        <div class="rules" aria-label="Game rules"><div class="rule"><strong>① Choose</strong>One Dx skill</div><div class="rule"><strong>② Match</strong>One soft skill</div><div class="rule"><strong>③ Bloom</strong>Collect butterflies</div></div>
-        <button type="button" class="primary" id="ready-btn">I'm ready — start 3:00 🌿</button>
-      </div>
-      <div id="play-panel" hidden>
-        <div class="round-top"><span class="round-pill" id="round-label">Situation 01</span><span class="helper">Choose one from each side</span></div>
-        <h2 class="scenario" id="scenario"></h2>
-        <p class="instruction">Which combination best addresses this workplace situation?</p>
-        <div class="choices">
-          <section aria-labelledby="dx-title"><h3 id="dx-title"><span class="step">1</span> Choose a Dx skill</h3><div class="option-wrap" id="dx-options" role="group" aria-label="Digital transformation skills"></div></section>
-          <section aria-labelledby="soft-title"><h3 id="soft-title"><span class="step">2</span> Choose a soft skill</h3><div class="option-wrap" id="soft-options" role="group" aria-label="Soft skills"></div></section>
+    <div class="workspace">
+      <section class="panel garden-panel" aria-label="Garden design and butterfly collection scene">
+        <div class="garden-header">
+          <div>
+            <span class="eyebrow">Game 03 · Garden of Growth</span>
+            <h1>Collect the Butterflies</h1>
+            <p>Match one Dx skill with one soft skill. Every correct pair helps a butterfly land, a calla lily bloom, and the garden come alive.</p>
+          </div>
+          <div class="chip collection-chip"><span aria-hidden="true">🦋</span> <span id="count">0</span> / 5 collected</div>
         </div>
-        <div class="action-bar" id="action-bar"><span class="selection-hint" id="selection-hint" aria-live="polite">Select a Dx skill and a soft skill.</span><button type="button" class="primary" id="submit-btn" disabled>Check my pair <span aria-hidden="true">↗</span></button></div>
-        <div class="feedback" id="feedback" role="status" aria-live="polite">
-          <div class="feedback-heading" id="feedback-heading"></div>
-          <span class="pair" id="correct-pair"></span>
-          <p id="lesson"></p>
-          <div class="feedback-bottom"><button type="button" class="primary" id="next-btn">Next situation <span aria-hidden="true">→</span></button></div>
+
+        <div class="garden-scene" id="garden-scene">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="cloud c1" aria-hidden="true"></div>
+          <div class="cloud c2" aria-hidden="true"></div>
+          <div class="cloud c3" aria-hidden="true"></div>
+          <div class="scene-title">A garden grows with every right pair.</div>
+          <div class="hill back" aria-hidden="true"></div>
+          <div class="hill back two" aria-hidden="true"></div>
+
+          <div class="arch-wrap" aria-hidden="true">
+            <svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="archStem" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#5c885f"/>
+                  <stop offset="1" stop-color="#48744c"/>
+                </linearGradient>
+                <linearGradient id="archVine" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7fb67a"/>
+                  <stop offset="1" stop-color="#6aa46e"/>
+                </linearGradient>
+              </defs>
+              <path d="M140 560 C130 290 250 105 430 74 C635 40 826 158 860 560" fill="none" stroke="rgba(100,143,102,.12)" stroke-width="34" stroke-linecap="round" transform="translate(0 10)"/>
+              <path d="M140 560 C130 290 250 105 430 74 C635 40 826 158 860 560" fill="none" stroke="url(#archStem)" stroke-width="22" stroke-linecap="round"/>
+              <path d="M144 550 C160 310 280 132 440 84 C630 52 810 172 852 552" fill="none" stroke="url(#archVine)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M140 560 C130 290 250 105 430 74 C635 40 826 158 860 560" fill="none" stroke="rgba(190,223,175,.8)" stroke-width="3" stroke-linecap="round"/>
+              <g id="arch-leaves"></g>
+            </svg>
+          </div>
+
+          <div class="plants" id="plants" aria-hidden="true"></div>
+          <div class="butterfly-layer" id="butterflies" aria-hidden="true"></div>
+          <div class="hill" aria-hidden="true"></div>
+          <div class="ground-flowers" id="ground-flowers" aria-hidden="true"></div>
         </div>
-      </div>
-      <div id="final" class="final" aria-live="polite">
-        <div class="medallion" aria-hidden="true">🌷</div>
-        <h2 id="final-title">Your garden has grown!</h2>
-        <p>Every flower represents a moment when digital transformation and human skills work together.</p>
-        <div class="score" id="final-score">0 of 5 butterflies</div>
-        <p id="final-message"></p>
-        <p class="score-note" id="final-time"></p>
-        <div class="final-actions"><button type="button" class="primary" id="download-btn">⬇ Download my score (JPG)</button><button type="button" class="primary secondary" id="replay-btn">Play again ↻</button></div>
-        <p class="flowerbed-label">Save your personal scorecard as a JPG image.</p>
-      </div>
-    </section>
-    <p class="fine-print">Prototype content: the first situation uses the supplied pair; the other four situations and skill names are editable examples, not verified Game 1 or Game 2 content.</p>
+
+        <div class="legend" id="legend" aria-label="Butterfly collection status"></div>
+      </section>
+
+      <aside class="panel game-panel" aria-label="Pair matching game controls">
+        <div class="score-row">
+          <div class="mini-card timer-display" id="timer-card" aria-live="polite">
+            <span class="label">Timer</span>
+            <span class="time" id="timer-text">03:00</span>
+          </div>
+          <div class="mini-card player-card">
+            <span class="label">Player</span>
+            <div class="value" id="player-display">Enter your name and CU to begin.</div>
+          </div>
+        </div>
+
+        <section class="stack-card" id="start-screen">
+          <h2>Ready to play?</h2>
+          <p class="support-copy">Before the timer begins, please enter your name and choose your constituent unit (CU). The 3-minute countdown starts only after you click <strong>Ready</strong>.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="player-name">Name</label>
+              <input id="player-name" type="text" placeholder="Enter your full name" maxlength="80" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="player-cu">Constituent Unit (CU)</label>
+              <select id="player-cu">
+                <option value="">Select your CU</option>
+                <option value="🌲 UP Baguio">🌲 UP Baguio</option>
+                <option value="⚔️ UP Cebu">⚔️ UP Cebu</option>
+                <option value="🌻 UP Diliman">🌻 UP Diliman</option>
+                <option value="⛰️ UP Los Baños">⛰️ UP Los Baños</option>
+                <option value="🏛️ UP Manila">🏛️ UP Manila</option>
+                <option value="🪶 UP Mindanao">🪶 UP Mindanao</option>
+                <option value="💻 UP Open University">💻 UP Open University</option>
+                <option value="💉 UP Philippine General Hospital">💉 UP Philippine General Hospital</option>
+                <option value="🌊 UP Tacloban">🌊 UP Tacloban</option>
+                <option value="🐟 UP Visayas">🐟 UP Visayas</option>
+              </select>
+            </div>
+          </div>
+          <p class="player-note">Tip: the player details will also appear on the downloadable JPG score card.</p>
+          <div class="button-row" style="justify-content:flex-start; margin-top:18px;">
+            <button type="button" class="primary" id="ready-btn" disabled>I'm Ready ▶</button>
+          </div>
+        </section>
+
+        <section class="stack-card" id="play-screen" hidden>
+          <div class="progress-top">
+            <span class="round-pill" id="round-label">Situation 01</span>
+            <div style="min-width: 170px; flex:1; max-width: 220px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:12px; color:#708b7c; font-weight:800;">
+                <span id="progress-label">Situation 1 of 5</span><span>Progress</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            </div>
+          </div>
+          <h2 class="scenario" id="scenario"></h2>
+          <p class="instruction">Choose one <strong>Dx skill</strong> and one <strong>soft skill</strong> that best fit this workplace situation.</p>
+          <div class="choices">
+            <section class="choice-group" aria-labelledby="dx-title">
+              <h3 id="dx-title"><span class="step">1</span> Pick a Dx skill</h3>
+              <div class="option-wrap" id="dx-options" role="group" aria-label="Digital transformation skills"></div>
+            </section>
+            <section class="choice-group" aria-labelledby="soft-title">
+              <h3 id="soft-title"><span class="step">2</span> Pick a soft skill</h3>
+              <div class="option-wrap" id="soft-options" role="group" aria-label="Soft skills"></div>
+            </section>
+          </div>
+          <div class="action-bar" id="action-bar">
+            <span class="selection-hint" id="selection-hint" aria-live="polite">Select a Dx skill and a soft skill.</span>
+            <button type="button" class="primary" id="submit-btn" disabled>Check my pair ↗</button>
+          </div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite">
+            <div class="feedback-heading" id="feedback-heading"></div>
+            <div class="pair" id="correct-pair"></div>
+            <p id="lesson"></p>
+            <div class="feedback-bottom">
+              <button type="button" class="primary" id="next-btn">Next situation →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stack-card final-card" id="final-screen" hidden aria-live="polite">
+          <div class="final-medallion">🌷</div>
+          <h2>Your garden has grown!</h2>
+          <p class="support-copy" id="final-intro">Every bloom shows how digital transformation and human skills work together.</p>
+          <div class="score-line" id="final-score">0 / 5</div>
+          <p class="support-copy" id="final-message"></p>
+          <div class="summary-grid">
+            <div class="summary-box"><span class="label">Player</span><strong id="summary-name">—</strong></div>
+            <div class="summary-box"><span class="label">CU</span><strong id="summary-cu">—</strong></div>
+            <div class="summary-box"><span class="label">Butterflies Collected</span><strong id="summary-butterflies">0</strong></div>
+            <div class="summary-box"><span class="label">Time Left</span><strong id="summary-time">03:00</strong></div>
+          </div>
+          <div class="button-row">
+            <button type="button" class="primary" id="download-score-btn">Download score (JPG)</button>
+            <button type="button" class="secondary" id="replay-btn">Play again ↻</button>
+          </div>
+          <p class="fine-print">Prototype content note: only the first pair was confirmed from the supplied example. The other four situations remain editable sample content.</p>
+        </section>
+      </aside>
+    </div>
   </main>
+
   <script>
     'use strict';
 
-    // =================== EDIT YOUR APPROVED GAME 1 & GAME 2 CONTENT HERE ===================
-    // The first situation below is supplied. All other scenario/skill pairs are DEMO examples.
-    // Replace the demo entries with the approved curriculum before public deployment.
     const GAME_CONFIG = {
       dxSkills: ['Process', 'People', 'Technology', 'Data', 'Policy'],
       softSkills: [
-        { name: 'Communication', color: '#f3c83d', target: [18.5, 53], start: [28, 59], speed: '3.7s' },
-        { name: 'Collaboration', color: '#ef8eae', target: [34.5, 28], start: [22, 24], speed: '3.2s' },
-        { name: 'Adaptability', color: '#70b8f0', target: [50, 21], start: [58, 36], speed: '4.2s' },
-        { name: 'Critical Thinking', color: '#a78bdf', target: [66.5, 29], start: [77, 21], speed: '3.6s' },
-        { name: 'Empathy', color: '#67c5a2', target: [82.5, 53], start: [73, 66], speed: '4.1s' },
+        { name: 'Communication', color: '#f1c43f', target: [25, 57], start: [29, 60], speed: '3.8s' },
+        { name: 'Collaboration', color: '#ef92b0', target: [39, 31], start: [23, 26], speed: '3.2s' },
+        { name: 'Adaptability', color: '#73baf1', target: [51, 22], start: [58, 35], speed: '4.1s' },
+        { name: 'Critical Thinking', color: '#ab8de3', target: [64, 31], start: [77, 23], speed: '3.5s' },
+        { name: 'Empathy', color: '#67c6a0', target: [78, 57], start: [72, 65], speed: '4s' },
       ],
       situations: [
         { text: 'A simple request passes through many steps, and people aren’t sure where it is.', dx: 'Process', soft: 'Communication', lesson: 'Map the steps and make the status visible. Clear communication helps everyone understand where a request is and what happens next.' },
@@ -272,263 +859,578 @@
         { text: 'Different teams submit conflicting figures, making it hard to decide what to prioritize.', dx: 'Data', soft: 'Critical Thinking', lesson: 'Agree on reliable data definitions and question assumptions before drawing conclusions. Critical thinking makes evidence useful.' },
         { text: 'Some users struggle to access a digital service because their needs were overlooked.', dx: 'Policy', soft: 'Empathy', lesson: 'Listen to people affected by a service and review the rules behind it. Empathy helps shape more inclusive digital policies.' },
       ],
+      timeLimitSeconds: 180,
     };
-    // =========================================================================================
 
-    const svgNS = 'http://www.w3.org/2000/svg';
     const $ = id => document.getElementById(id);
-    const GAME_SECONDS = 180;
-    let round = 0, chosenDx = '', chosenSoft = '', answered = false;
-    let collected = new Set();
-    let started = false, finished = false, timeLeft = GAME_SECONDS, deadline = 0, clockId = null, attempts = 0, endedByTimeout = false;
-    const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function svgElement(tag, attrs = {}) {
-      const el = document.createElementNS(svgNS, tag);
-      for (const [key,val] of Object.entries(attrs)) el.setAttribute(key, String(val));
-      return el;
+    let playerName = '';
+    let playerCU = '';
+    let round = 0;
+    let chosenDx = '';
+    let chosenSoft = '';
+    let answered = false;
+    let collected = new Set();
+    let timerSeconds = GAME_CONFIG.timeLimitSeconds;
+    let timerId = null;
+    let gameStarted = false;
+    let completedSituations = 0;
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
     }
-    function paintGarden() {
-      // Green leaves following both shoulders of the garden arch.
-      const leaves = $('leaves');
-      for (let i = 0; i < 31; i++) {
-        const t = i / 30, x = 108 + 780*t, y = 410 - 348*Math.pow(Math.sin(t*Math.PI),.91);
-        const angle = t < .5 ? -47 + t*48 : 0 + (t-.5)*70;
-        const side = i % 2 ? 1 : -1;
-        const g = svgElement('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle+side*38})`});
-        const leaf = svgElement('path',{d: 'M0 0 Q13 -31 35 -28 Q28 -6 0 0Z', class:'leaf', transform:`scale(${side} 1)`});
-        g.appendChild(leaf); leaves.appendChild(g);
-      }
-      const plantMounts = [[185,214],[345,108],[500,82],[665,108],[825,214]];
-      const plants = $('plants');
-      GAME_CONFIG.softSkills.forEach((skill,i) => {
-        const [x,y] = plantMounts[i];
-        const group = svgElement('g',{class:'plant',id:`plant-${i}`,transform:`translate(${x} ${y})`});
-        group.innerHTML = `
-          <path class="bud-stem" d="M0 58 C-3 41 -1 29 0 8"/>
-          <path d="M0 39 Q-24 14 -32 25 Q-18 43 0 44Z" fill="#77b481" stroke="#4c9264" stroke-width="1.4"/>
-          <path d="M0 33 Q17 16 28 25 Q15 39 1 40Z" fill="#8bc78a" stroke="#4e9967" stroke-width="1.4"/>
-          <g class="closed-bud"><path d="M0 8 C-17 -5 -14 -26 0 -38 C15 -28 16 -6 0 8Z" fill="#deedb4" stroke="#629567" stroke-width="1.8"/><path d="M0 6 Q-4 -15 0 -32" fill="none" stroke="#a9c784" stroke-width="2"/></g>
-          <g class="bloom"><path d="M-2 12 C-31 -10 -26 -50 -12 -63 Q-4 -39 1 -33 C3 -55 24 -69 27 -59 C31 -23 17 0 -2 12Z" fill="url(#flower)" stroke="#c3d4ab" stroke-width="1.8"/><path d="M-2 12 Q18 -11 18 -45 Q2 -37 -2 12" fill="#f3efc6" opacity=".75"/><path d="M1 4 Q-1 -15 4 -41" fill="none" stroke="#e4b63f" stroke-width="8" stroke-linecap="round"/></g>`;
-        plants.appendChild(group);
-      });
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+      const secs = (totalSeconds % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
     }
-    function paintWildflowers() {
-      // Deterministic small flowers, leafy plants and wild meadow sprigs.
-      const palette=['#ef9bb1','#f0c66a','#d2ade9','#ffffff','#ffa991','#aacbfa'];
-      const rand = n => (Math.sin(n*127.1+42.2)*43758.5453)%1;
-      const rng = n => (rand(n)+1)%1;
-      function flower(x,y,size,color,type,alpha=1) {
-        const g=svgElement('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${size.toFixed(2)})`,opacity:alpha});
-        g.appendChild(svgElement('path',{d:'M0 2 Q-5 15 -2 25',stroke:'#4e8c53','stroke-width':'2.2',fill:'none'}));
-        if(type===0){
-          for(let p=0;p<6;p++) g.appendChild(svgElement('ellipse',{cx:0,cy:-7,rx:4.1,ry:8.2,fill:color,transform:`rotate(${p*60})`}));
-          g.appendChild(svgElement('circle',{r:4.3,fill:'#f6cc64'}));
-        } else if(type===1){
-          for(let p=0;p<5;p++) g.appendChild(svgElement('ellipse',{cx:0,cy:-5.8,rx:5.5,ry:6.5,fill:color,transform:`rotate(${p*72})`}));
-          g.appendChild(svgElement('circle',{r:3.9,fill:'#f8e9a0'}));
-        } else {
-          for(let p=0;p<4;p++) g.appendChild(svgElement('ellipse',{cx:0,cy:-4,rx:3.8,ry:6.3,fill:color,transform:`rotate(${p*90})`}));
-          g.appendChild(svgElement('circle',{r:2.8,fill:'#f6d177'}));
-        }
-        return g;
-      }
-      const back=$('wildflowers-back'),front=$('wildflowers-front');
-      for(let i=0;i<105;i++){
-        const x=18+rng(i+1)*965;
-        const y=299+rng(i+134)*100;
-        const size=.34+rng(i+560)*.64;
-        back.appendChild(flower(x,y,size,palette[i%palette.length],i%3,.48+.42*rng(i+200)));
-      }
-      for(let i=0;i<100;i++){
-        const x=-7+rng(i+875)*1018;
-        const y=369+rng(i+1111)*64;
-        const size=.53+rng(i+1350)*.92;
-        front.appendChild(flower(x,y,size,palette[(i+3)%palette.length],(i+1)%3,.74+.23*rng(i+1700)));
-      }
-      // Larger flowerbeds frame both sides of the garden arch.
-      for (const [side,offset] of [[0,0],[1,800]]) {
-        for(let i=0;i<12;i++) {
-          const x=offset+10+rng(i+1900+side)*178;
-          const y=370+rng(i+2000+side)*60;
-          front.appendChild(flower(x,y,1.15+rng(i+2200+side)*1.2,palette[(i+side*2)%palette.length],i%3,.97));
-        }
-      }
+
+    function scrollIntoViewSafe(el) {
+      if (!el) return;
+      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
     }
+
+    function setTimerUI() {
+      $('timer-text').textContent = formatTime(timerSeconds);
+      const card = $('timer-card');
+      card.classList.remove('warn', 'danger');
+      if (timerSeconds <= 30) card.classList.add('danger');
+      else if (timerSeconds <= 60) card.classList.add('warn');
+    }
+
+    function updatePlayerUI() {
+      $('player-display').textContent = playerName && playerCU ? `${playerName} · ${playerCU}` : 'Enter your name and CU to begin.';
+      $('player-chip').textContent = playerName && playerCU ? `👤 ${playerName} · ${playerCU}` : '👤 Waiting for player details';
+    }
+
     function butterflySVG(color) {
       return `<svg class="flutter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 72" aria-hidden="true">
-        <g class="wings"><path d="M39 31 C15 -7 -8 8 7 31 C13 42 25 41 39 37Z" fill="${color}" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.6"/>
-        <path d="M41 31 C65 -7 88 8 73 31 C67 42 55 41 41 37Z" fill="${color}" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.6"/>
-        <path d="M38 35 C9 31 12 63 31 60 C38 59 42 47 39 36Z" fill="${color}" opacity=".78" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.4"/>
-        <path d="M42 35 C71 31 68 63 49 60 C42 59 38 47 41 36Z" fill="${color}" opacity=".78" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.4"/>
-        <circle cx="19" cy="25" r="3.4" fill="white" opacity=".68"/><circle cx="61" cy="25" r="3.4" fill="white" opacity=".68"/>
-        <circle cx="26" cy="48" r="2.6" fill="white" opacity=".6"/><circle cx="54" cy="48" r="2.6" fill="white" opacity=".6"/></g>
+        <g class="wings">
+          <path d="M39 31 C15 -7 -8 8 7 31 C13 42 25 41 39 37Z" fill="${color}" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.6"/>
+          <path d="M41 31 C65 -7 88 8 73 31 C67 42 55 41 41 37Z" fill="${color}" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.6"/>
+          <path d="M38 35 C9 31 12 63 31 60 C38 59 42 47 39 36Z" fill="${color}" opacity=".78" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.4"/>
+          <path d="M42 35 C71 31 68 63 49 60 C42 59 38 47 41 36Z" fill="${color}" opacity=".78" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.4"/>
+          <circle cx="19" cy="25" r="3.4" fill="white" opacity=".68"/><circle cx="61" cy="25" r="3.4" fill="white" opacity=".68"/>
+          <circle cx="26" cy="48" r="2.6" fill="white" opacity=".6"/><circle cx="54" cy="48" r="2.6" fill="white" opacity=".6"/>
+        </g>
         <path d="M39 24 Q32 10 29 15 M41 24 Q48 10 51 15" fill="none" stroke="#557462" stroke-width="2" stroke-linecap="round"/>
         <path d="M40 27 Q36 37 40 56 Q44 37 40 27Z" fill="#375c4a"/><circle cx="40" cy="27" r="4" fill="#375c4a"/>
       </svg>`;
     }
-    function drawButterflies() {
-      const holder = $('butterflies'), legend = $('legend');
-      holder.innerHTML = ''; legend.innerHTML = '';
-      GAME_CONFIG.softSkills.forEach((skill,i) => {
+
+    function renderArchLeaves() {
+      const holder = $('arch-leaves');
+      holder.innerHTML = '';
+      const pathPoint = t => {
+        const x = 140 + 720 * t;
+        const y = 560 - 455 * Math.sin(Math.PI * t) ** 0.92;
+        return { x, y };
+      };
+      for (let i = 0; i < 30; i++) {
+        const t = i / 29;
+        const { x, y } = pathPoint(t);
+        const angle = (t < .5 ? -54 + t * 60 : -6 + (t - .5) * 72);
+        const flip = i % 2 ? 1 : -1;
+        const leaf = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        leaf.setAttribute('d', 'M0 0 Q12 -26 32 -23 Q27 -5 0 0Z');
+        leaf.setAttribute('fill', i % 3 ? '#82b678' : '#99c388');
+        leaf.setAttribute('stroke', '#5d9460');
+        leaf.setAttribute('stroke-width', '1');
+        leaf.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle + flip * 36}) scale(${flip} 1)`);
+        holder.appendChild(leaf);
+      }
+    }
+
+    function plantMarkup() {
+      return `
+        <svg viewBox="0 0 120 190" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="petalGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".5" stop-color="#fffef2"/>
+              <stop offset="1" stop-color="#edf0df"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 160 C55 126 56 100 60 68" fill="none" stroke="#417b52" stroke-width="6" stroke-linecap="round"/>
+          <path d="M59 130 Q31 101 20 115 Q37 139 58 138Z" fill="#78b780" stroke="#4a8b62" stroke-width="1.6"/>
+          <path d="M60 118 Q85 98 98 109 Q83 132 60 129Z" fill="#90c98c" stroke="#55966a" stroke-width="1.6"/>
+          <g class="closed-bud">
+            <path d="M60 67 C44 53 47 24 60 9 C75 22 76 52 60 67Z" fill="#e7efb9" stroke="#6f9b6e" stroke-width="2"/>
+            <path d="M60 63 Q55 39 60 18" fill="none" stroke="#b3cf8c" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g class="bloom">
+            <path d="M57 84 C27 60 32 13 47 0 Q56 28 61 37 C64 8 86 -6 90 4 C95 43 82 72 57 84Z" fill="url(#petalGrad)" stroke="#c1d3ae" stroke-width="2"/>
+            <path d="M57 84 Q80 57 79 18 Q62 27 57 84" fill="#f6f0c8" opacity=".86"/>
+            <path d="M63 72 Q60 50 64 22" fill="none" stroke="#e1b349" stroke-width="9" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+    }
+
+    function renderPlants() {
+      const holder = $('plants');
+      holder.innerHTML = '';
+      const positions = [
+        [25, 66], [39, 40], [51, 31], [64, 40], [78, 66]
+      ];
+      positions.forEach(([x, y], i) => {
+        const plant = document.createElement('div');
+        plant.className = 'plant';
+        plant.id = `plant-${i}`;
+        plant.style.setProperty('--x', x + '%');
+        plant.style.setProperty('--y', y + '%');
+        plant.innerHTML = plantMarkup();
+        holder.appendChild(plant);
+      });
+    }
+
+    function renderGroundFlowers() {
+      const holder = $('ground-flowers');
+      holder.innerHTML = '';
+      const flowers = [
+        [5, 24, '#f3b7ce'], [10, 48, '#f6d36d'], [15, 16, '#b8a3ec'], [19, 40, '#ffd3dd'],
+        [23, 20, '#f8ce71'], [29, 52, '#c9b0f3'], [33, 26, '#f7b5c6'], [37, 44, '#ffe07f'],
+        [43, 18, '#b7dff3'], [47, 38, '#f6c8dd'], [53, 24, '#c6b3ef'], [58, 49, '#f7d56b'],
+        [63, 18, '#f5b9c9'], [69, 40, '#bee1f4'], [74, 22, '#e6c3f0'], [80, 50, '#f7d274'],
+        [85, 18, '#efb8d2'], [90, 42, '#bbd8f0'], [95, 24, '#f6d880']
+      ];
+      flowers.forEach(([x, y, color], idx) => {
+        const flower = document.createElement('span');
+        flower.className = 'mini-flower';
+        flower.style.setProperty('--x', x + '%');
+        flower.style.setProperty('--y', y + 'px');
+        flower.style.setProperty('--size', (idx % 4 === 0 ? 24 : idx % 3 === 0 ? 20 : 18) + 'px');
+        flower.style.setProperty('--petal', color);
+        holder.appendChild(flower);
+      });
+    }
+
+    function renderButterflies() {
+      const holder = $('butterflies');
+      const legend = $('legend');
+      holder.innerHTML = '';
+      legend.innerHTML = '';
+      GAME_CONFIG.softSkills.forEach((skill, i) => {
         const butterfly = document.createElement('div');
-        butterfly.id = `butterfly-${i}`; butterfly.className = 'flier';
-        butterfly.style.setProperty('--x',skill.start[0]+'%'); butterfly.style.setProperty('--y',skill.start[1]+'%');
-        butterfly.style.setProperty('--speed',skill.speed);
-        butterfly.setAttribute('aria-hidden','true'); butterfly.innerHTML = butterflySVG(skill.color);
+        butterfly.className = 'flier';
+        butterfly.id = `butterfly-${i}`;
+        butterfly.style.setProperty('--x', skill.start[0] + '%');
+        butterfly.style.setProperty('--y', skill.start[1] + '%');
+        butterfly.style.setProperty('--speed', skill.speed);
+        butterfly.innerHTML = butterflySVG(skill.color);
         holder.appendChild(butterfly);
-        const item = document.createElement('span'); item.className='legend'; item.id=`legend-${i}`;
-        item.style.setProperty('--skill-color',skill.color);
-        item.innerHTML=`<span class="dot" aria-hidden="true"></span>${escapeHTML(skill.name)}<span class="check" aria-label="collected">✓</span>`;
+
+        const item = document.createElement('span');
+        item.className = 'legend-item';
+        item.id = `legend-${i}`;
+        item.style.setProperty('--skill-color', skill.color);
+        item.innerHTML = `<span class="dot"></span>${escapeHTML(skill.name)} <span class="check">✓</span>`;
         legend.appendChild(item);
       });
     }
+
     function makeOptions() {
-      const dxBox=$('dx-options'), softBox=$('soft-options'); dxBox.innerHTML=''; softBox.innerHTML='';
-      GAME_CONFIG.dxSkills.forEach(label=> {
-        const b=document.createElement('button');b.type='button';b.className='option';b.textContent=label;
-        b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pick('dx',label));dxBox.appendChild(b);
+      const dxWrap = $('dx-options');
+      const softWrap = $('soft-options');
+      dxWrap.innerHTML = '';
+      softWrap.innerHTML = '';
+
+      GAME_CONFIG.dxSkills.forEach(label => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option';
+        btn.textContent = label;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => choose('dx', label));
+        dxWrap.appendChild(btn);
       });
-      GAME_CONFIG.softSkills.forEach(skill=> {
-        const b=document.createElement('button');b.type='button';b.className='option skill';b.style.setProperty('--skill-color',skill.color);
-        b.innerHTML=`<span class="dot" aria-hidden="true"></span>${escapeHTML(skill.name)}`;
-        b.dataset.value=skill.name;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pick('soft',skill.name));softBox.appendChild(b);
+
+      GAME_CONFIG.softSkills.forEach(skill => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option skill';
+        btn.style.setProperty('--skill-color', skill.color);
+        btn.dataset.value = skill.name;
+        btn.innerHTML = `<span class="dot"></span>${escapeHTML(skill.name)}`;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => choose('soft', skill.name));
+        softWrap.appendChild(btn);
       });
     }
-    function pick(category,label) {
-      if(answered) return;
-      if(category==='dx') chosenDx=label;else chosenSoft=label;
-      [...$(category==='dx'?'dx-options':'soft-options').children].forEach(el=> el.setAttribute('aria-pressed',String((category==='dx'?el.textContent:el.dataset.value)===label)));
-      $('submit-btn').disabled=!(chosenDx&&chosenSoft);
-      $('selection-hint').textContent=chosenDx&&chosenSoft?`${chosenDx} + ${chosenSoft}`:'Select a Dx skill and a soft skill.';
+
+    function choose(type, value) {
+      if (answered || !gameStarted) return;
+      if (type === 'dx') chosenDx = value; else chosenSoft = value;
+      const group = $(type === 'dx' ? 'dx-options' : 'soft-options');
+      [...group.children].forEach(btn => {
+        const current = type === 'dx' ? btn.textContent : btn.dataset.value;
+        btn.setAttribute('aria-pressed', String(current === value));
+      });
+      $('submit-btn').disabled = !(chosenDx && chosenSoft);
+      $('selection-hint').textContent = chosenDx && chosenSoft ? `${chosenDx} + ${chosenSoft}` : 'Select a Dx skill and a soft skill.';
     }
-    function formatTime(seconds){const s=Math.max(0,Math.floor(seconds));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
-    function renderTimer() {
-      $('time-value').textContent=formatTime(timeLeft);
-      $('timer').classList.toggle('warning',started&&!finished&&timeLeft<=60&&timeLeft>30);
-      $('timer').classList.toggle('critical',started&&!finished&&timeLeft<=30);
-      $('timer').setAttribute('aria-label',`Time remaining: ${Math.floor(timeLeft/60)} minutes and ${timeLeft%60} seconds`);
-    }
-    function tick() {
-      if(!started||finished) return;
-      timeLeft=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-      renderTimer();
-      if(timeLeft===0) showFinal(true);
-    }
-    function startGame() {
-      if(started) return;
-      started=true;finished=false;endedByTimeout=false;
-      deadline=Date.now()+GAME_SECONDS*1000;
-      $('ready-panel').hidden=true;
-      $('play-panel').hidden=false;
-      $('timer').classList.add('running');
-      renderTimer();displayRound();
-      clockId=setInterval(tick,200);
-      $('scenario').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
-    }
+
     function updateProgress() {
-      $('count').textContent=String(collected.size);
-      $('progress-label').textContent=!started?'Ready to play':round<5?`Situation ${round+1} of 5`:'All 5 situations complete';
-      const completed=Math.min(5,round+(answered?1:0));
-      $('progress-fill').style.width=(completed/5*100)+'%';
-      $('progress-track').setAttribute('aria-valuenow',String(completed));
+      $('count').textContent = String(collected.size);
+      const progressCount = Math.min(GAME_CONFIG.situations.length, completedSituations);
+      $('progress-label').textContent = progressCount < GAME_CONFIG.situations.length ? `Situation ${round + 1} of 5` : 'All 5 situations complete';
+      $('progress-fill').style.width = `${(progressCount / GAME_CONFIG.situations.length) * 100}%`;
+      $('progress-track').setAttribute('aria-valuenow', String(progressCount));
     }
-    function displayRound() {
-      if(round>=GAME_CONFIG.situations.length) { showFinal();return; }
-      chosenDx='';chosenSoft='';answered=false;
-      $('scenario').textContent='“'+GAME_CONFIG.situations[round].text+'”';
-      $('round-label').textContent=`Situation ${String(round+1).padStart(2,'0')}`;
-      $('feedback').className='feedback';$('feedback').removeAttribute('data-result');
-      $('action-bar').hidden=false;
-      $('selection-hint').textContent='Select a Dx skill and a soft skill.';
-      $('submit-btn').disabled=true;
-      makeOptions();updateProgress();
-    }
-    function bloom(skillName) {
-      const i=GAME_CONFIG.softSkills.findIndex(s=>s.name===skillName);
-      if(i===-1)return;
-      const skill=GAME_CONFIG.softSkills[i], butterfly=$(`butterfly-${i}`);
-      butterfly.classList.add('landed');
-      butterfly.style.left=skill.target[0]+'%'; butterfly.style.top=skill.target[1]+'%';
-      $(`plant-${i}`).classList.add('bloomed');
-      $(`legend-${i}`).classList.add('collected');
-    }
-    function checkPair() {
-      if(answered||!chosenDx||!chosenSoft||!started||finished)return;
-      tick(); if(finished)return;
-      answered=true; attempts++;
-      const situation=GAME_CONFIG.situations[round],correct=chosenDx===situation.dx&&chosenSoft===situation.soft;
-      const fb=$('feedback'); fb.className='feedback visible'+(correct?'':' wrong');
-      $('feedback-heading').textContent=correct?'✦ Perfect match! A butterfly found its flower.':'↗ Not quite! The butterfly keeps flying.';
-      $('correct-pair').textContent=`${situation.dx} + ${situation.soft}`;
-      $('lesson').textContent=situation.lesson;
-      $('next-btn').innerHTML=round===GAME_CONFIG.situations.length-1?'See my garden <span aria-hidden="true">→</span>':'Next situation <span aria-hidden="true">→</span>';
-      $('action-bar').hidden=true;
-      [...$('dx-options').children,...$('soft-options').children].forEach(b=>b.disabled=true);
-      if(correct&&!collected.has(situation.soft)) {collected.add(situation.soft);bloom(situation.soft);}
-      updateProgress();
-      fb.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
-    }
-    function nextRound() { if(!answered||finished)return;tick();if(finished)return;round++;displayRound();if(round<GAME_CONFIG.situations.length) $('scenario').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'}); }
-    function showFinal(timedOut=false) {
-      if(finished)return;
-      finished=true;endedByTimeout=timedOut;
-      if(clockId!==null){clearInterval(clockId);clockId=null;}
-      if(!timedOut && started) timeLeft=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-      renderTimer();
-      $('ready-panel').hidden=true;$('play-panel').hidden=true;$('final').classList.add('visible');
-      $('progress-label').textContent=timedOut?'Time is up!':'Garden complete!';
-      const completed=Math.min(5,attempts);
-      $('progress-fill').style.width=(completed/5*100)+'%';$('progress-track').setAttribute('aria-valuenow',String(completed));
-      $('final-title').textContent=timedOut?"Time's up — look at your garden!":'Your garden has grown!';
-      $('final-score').textContent=`${collected.size} of 5 butterflies collected`;
-      $('final-message').textContent=timedOut?`You answered ${attempts} of 5 situations before the timer ended. Every match is a chance to grow!`:collected.size===5?'All five calla lilies are in bloom! Digital transformation shines when skills work together.':'Every challenge was a chance to learn. Play again to help the remaining butterflies find their flowers.';
-      $('final-time').textContent=`${attempts} of 5 situations answered · ${timedOut?'00:00':formatTime(timeLeft)} remaining`;
-      $('game-card').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
-    }
-    function downloadScoreJPG(){
-      if(!finished) return;
-      const c=document.createElement('canvas');c.width=1600;c.height=1000;
-      const ctx=c.getContext('2d');if(!ctx)return;
-      const bg=ctx.createLinearGradient(0,0,1600,1000);bg.addColorStop(0,'#e0f3da');bg.addColorStop(.48,'#fbf7df');bg.addColorStop(1,'#e8efce');ctx.fillStyle=bg;ctx.fillRect(0,0,1600,1000);
-      function rounded(x,y,w,h,r,color){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill();}
-      function blossom(x,y,size,color,active=true){
-        ctx.save();ctx.translate(x,y);ctx.globalAlpha=active?1:.28;
-        ctx.strokeStyle='#4d925f';ctx.lineWidth=8*size;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-15*size,57*size,0,100*size);ctx.stroke();
-        for(let i=0;i<6;i++){ctx.save();ctx.rotate(i*Math.PI/3);ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(0,-25*size,15*size,27*size,0,0,Math.PI*2);ctx.fill();ctx.restore();}
-        ctx.fillStyle='#f8d47a';ctx.beginPath();ctx.arc(0,0,15*size,0,Math.PI*2);ctx.fill();ctx.restore();
+
+    function showRound() {
+      if (round >= GAME_CONFIG.situations.length) {
+        endGame(false);
+        return;
       }
-      for(let i=0;i<23;i++){blossom(35+i*74,915,Math.max(.4,.5+(i%4)*.08),['#edafbe','#f3c46f','#c5ace2'][i%3],true);}
-      rounded(92,77,1416,790,48,'#fffef5');
-      ctx.strokeStyle='#c8dcbb';ctx.lineWidth=4;ctx.strokeRect(116,103,1368,740);
-      ctx.textAlign='center';ctx.fillStyle='#4e8a58';ctx.font='bold 33px system-ui, sans-serif';ctx.fillText('DX LEARNING QUEST  •  GAME 03',800,186);
-      ctx.fillStyle='#255138';ctx.font='bold 72px Georgia, serif';ctx.fillText('Collect the Butterflies',800,279);
-      ctx.fillStyle='#7b8d69';ctx.font='28px system-ui, sans-serif';ctx.fillText('MY GARDEN SCORECARD',800,335);
-      rounded(436,379,728,146,26,'#e9f4e3');
-      ctx.fillStyle='#245b3b';ctx.font='bold 79px system-ui, sans-serif';ctx.fillText(`${collected.size} / 5`,800,473);
-      ctx.fillStyle='#557b5c';ctx.font='26px system-ui, sans-serif';ctx.fillText('BUTTERFLIES COLLECTED',800,508);
-      GAME_CONFIG.softSkills.forEach((skill,i)=>{blossom(445+i*177,612,1.05,skill.color,collected.has(skill.name));});
-      ctx.fillStyle='#315f42';ctx.font='bold 27px system-ui, sans-serif';ctx.fillText(`${attempts} of 5 situations answered`,800,749);
-      ctx.fillStyle='#667e69';ctx.font='24px system-ui, sans-serif';ctx.fillText(`${endedByTimeout?'Time expired':'Garden completed'}  •  ${formatTime(timeLeft)} remaining`,800,788);
-      ctx.fillStyle='#6a826e';ctx.font='19px system-ui, sans-serif';
-      ctx.fillText(`Played: ${new Date().toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`,800,829);
-      ctx.fillStyle='#477354';ctx.font='italic 25px Georgia, serif';ctx.fillText('Every skill is a seed. Every good match helps the garden grow.',800,967);
-      const link=document.createElement('a');link.download=`DX-Garden-Score-${new Date().toISOString().slice(0,10)}.jpg`;link.href=c.toDataURL('image/jpeg',.92);document.body.appendChild(link);link.click();link.remove();
+      chosenDx = '';
+      chosenSoft = '';
+      answered = false;
+      $('scenario').textContent = '“' + GAME_CONFIG.situations[round].text + '”';
+      $('round-label').textContent = `Situation ${String(round + 1).padStart(2, '0')}`;
+      $('feedback').className = 'feedback';
+      $('action-bar').hidden = false;
+      $('selection-hint').textContent = 'Select a Dx skill and a soft skill.';
+      $('submit-btn').disabled = true;
+      makeOptions();
+      updateProgress();
     }
-    function reset() {
-      if(clockId!==null){clearInterval(clockId);clockId=null;}
-      round=0;answered=false;collected=new Set();attempts=0;started=false;finished=false;endedByTimeout=false;timeLeft=GAME_SECONDS;deadline=0;
-      $('ready-panel').hidden=false;$('play-panel').hidden=true;$('final').classList.remove('visible');
-      $('timer').className='timer';renderTimer();
-      [...document.querySelectorAll('.plant')].forEach(el=>el.classList.remove('bloomed'));
-      drawButterflies();displayRound();$('game-card').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+
+    function bloom(skillName) {
+      const idx = GAME_CONFIG.softSkills.findIndex(skill => skill.name === skillName);
+      if (idx < 0) return;
+      const skill = GAME_CONFIG.softSkills[idx];
+      const butterfly = $(`butterfly-${idx}`);
+      const plant = $(`plant-${idx}`);
+      if (butterfly) {
+        butterfly.classList.add('landed');
+        butterfly.style.left = skill.target[0] + '%';
+        butterfly.style.top = skill.target[1] + '%';
+      }
+      if (plant) plant.classList.add('bloomed');
+      const legend = $(`legend-${idx}`);
+      if (legend) legend.classList.add('collected');
     }
-    $('ready-btn').addEventListener('click',startGame);
-    $('submit-btn').addEventListener('click',checkPair);
-    $('next-btn').addEventListener('click',nextRound);
-    $('download-btn').addEventListener('click',downloadScoreJPG);
-    $('replay-btn').addEventListener('click',reset);
-    paintGarden();paintWildflowers();drawButterflies();displayRound();renderTimer();
+
+    function checkPair() {
+      if (!gameStarted || answered || !chosenDx || !chosenSoft) return;
+      answered = true;
+      completedSituations = Math.max(completedSituations, round + 1);
+
+      const situation = GAME_CONFIG.situations[round];
+      const correct = chosenDx === situation.dx && chosenSoft === situation.soft;
+      const feedback = $('feedback');
+      feedback.className = 'feedback visible' + (correct ? '' : ' wrong');
+      $('feedback-heading').textContent = correct ? '✦ Perfect match! A butterfly found its flower.' : '↗ Not quite. The butterfly keeps flying.';
+      $('correct-pair').textContent = `${situation.dx} + ${situation.soft}`;
+      $('lesson').textContent = situation.lesson;
+      $('next-btn').textContent = round === GAME_CONFIG.situations.length - 1 ? 'See my score →' : 'Next situation →';
+      $('action-bar').hidden = true;
+      [...$('dx-options').children, ...$('soft-options').children].forEach(btn => btn.disabled = true);
+
+      if (correct && !collected.has(situation.soft)) {
+        collected.add(situation.soft);
+        bloom(situation.soft);
+      }
+      updateProgress();
+      scrollIntoViewSafe(feedback);
+    }
+
+    function nextRound() {
+      if (!answered) return;
+      round += 1;
+      if (round >= GAME_CONFIG.situations.length) {
+        endGame(false);
+        return;
+      }
+      showRound();
+      scrollIntoViewSafe($('play-screen'));
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        timerSeconds -= 1;
+        if (timerSeconds <= 0) {
+          timerSeconds = 0;
+          setTimerUI();
+          clearInterval(timerId);
+          endGame(true);
+          return;
+        }
+        setTimerUI();
+      }, 1000);
+    }
+
+    function validateStartForm() {
+      const name = $('player-name').value.trim();
+      const cu = $('player-cu').value;
+      $('ready-btn').disabled = !(name && cu);
+    }
+
+    function startGame() {
+      playerName = $('player-name').value.trim();
+      playerCU = $('player-cu').value;
+      if (!playerName || !playerCU) return;
+
+      updatePlayerUI();
+      gameStarted = true;
+      $('start-screen').hidden = true;
+      $('play-screen').hidden = false;
+      timerSeconds = GAME_CONFIG.timeLimitSeconds;
+      setTimerUI();
+      showRound();
+      startTimer();
+    }
+
+    function endGame(byTimeout) {
+      clearInterval(timerId);
+      gameStarted = false;
+      $('play-screen').hidden = true;
+      $('final-screen').hidden = false;
+      $('final-score').textContent = `${collected.size} / 5 butterflies`;
+      $('final-intro').textContent = byTimeout ? 'Time is up, but your garden still shows what you learned.' : 'Every bloom shows how digital transformation and human skills work together.';
+      $('final-message').textContent = collected.size === 5
+        ? 'Wonderful work. All five butterflies found their flowers.'
+        : byTimeout
+          ? 'The timer ended. Review your score and try again to help more butterflies land.'
+          : 'Nice work. Play again to help the remaining butterflies find their flowers.';
+      $('summary-name').textContent = playerName || '—';
+      $('summary-cu').textContent = playerCU || '—';
+      $('summary-butterflies').textContent = `${collected.size} of 5`;
+      $('summary-time').textContent = formatTime(timerSeconds);
+      updateProgress();
+      scrollIntoViewSafe($('final-screen'));
+    }
+
+    function resetGame() {
+      clearInterval(timerId);
+      round = 0;
+      chosenDx = '';
+      chosenSoft = '';
+      answered = false;
+      collected = new Set();
+      timerSeconds = GAME_CONFIG.timeLimitSeconds;
+      completedSituations = 0;
+      gameStarted = false;
+      setTimerUI();
+      updatePlayerUI();
+      $('start-screen').hidden = false;
+      $('play-screen').hidden = true;
+      $('final-screen').hidden = true;
+      $('feedback').className = 'feedback';
+      renderPlants();
+      renderButterflies();
+      updateProgress();
+      validateStartForm();
+      scrollIntoViewSafe($('start-screen'));
+    }
+
+    function downloadScorecard() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 900;
+      const ctx = canvas.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      bg.addColorStop(0, '#eef8ea');
+      bg.addColorStop(1, '#d4ebcf');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Sun
+      const sun = ctx.createRadialGradient(1260, 120, 10, 1260, 120, 90);
+      sun.addColorStop(0, '#fffce9');
+      sun.addColorStop(.55, '#ffe78d');
+      sun.addColorStop(1, '#ffc956');
+      ctx.fillStyle = sun;
+      ctx.beginPath(); ctx.arc(1260, 120, 78, 0, Math.PI * 2); ctx.fill();
+
+      // Hills
+      ctx.fillStyle = '#c6e2ba';
+      ctx.beginPath(); ctx.ellipse(410, 720, 520, 110, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(1320, 745, 420, 100, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#90c283';
+      ctx.beginPath(); ctx.ellipse(810, 850, 950, 220, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Card
+      ctx.fillStyle = 'rgba(255,255,255,.92)';
+      roundRect(ctx, 105, 110, 820, 610, 30, true, false);
+      ctx.fillStyle = '#1b5f42';
+      ctx.font = '900 24px Arial';
+      ctx.fillText('DX LEARNING QUEST', 150, 160);
+      ctx.font = '700 58px Georgia';
+      ctx.fillText('Collect the Butterflies', 150, 235);
+      ctx.font = '28px Arial';
+      ctx.fillStyle = '#597766';
+      ctx.fillText('Garden Score Card', 150, 278);
+
+      ctx.fillStyle = '#f0f7ef';
+      roundRect(ctx, 150, 325, 340, 108, 20, true, false);
+      roundRect(ctx, 520, 325, 340, 108, 20, true, false);
+      roundRect(ctx, 150, 460, 340, 108, 20, true, false);
+      roundRect(ctx, 520, 460, 340, 108, 20, true, false);
+
+      const labels = [
+        ['Player', playerName || '—', 180, 362],
+        ['CU', playerCU || '—', 550, 362],
+        ['Butterflies Collected', `${collected.size} of 5`, 180, 497],
+        ['Time Left', formatTime(timerSeconds), 550, 497],
+      ];
+      labels.forEach(([label, value, x, y]) => {
+        ctx.fillStyle = '#7a9181';
+        ctx.font = '900 18px Arial';
+        ctx.fillText(label, x, y);
+        ctx.fillStyle = '#1d5c41';
+        ctx.font = '700 28px Arial';
+        wrapText(ctx, value, x, y + 38, 290, 34);
+      });
+
+      ctx.fillStyle = '#215f43';
+      ctx.font = '700 22px Arial';
+      const message = collected.size === 5
+        ? 'All five butterflies found their flowers!'
+        : 'Keep growing your garden through every right pair.';
+      wrapText(ctx, message, 150, 635, 700, 34);
+
+      // Right-side decorative garden
+      drawScoreFlowers(ctx);
+      drawScoreButterflies(ctx);
+
+      ctx.fillStyle = '#5d7c6a';
+      ctx.font = '20px Arial';
+      ctx.fillText('Generated from Game 3 · Collect the Butterflies', 150, 770);
+
+      const link = document.createElement('a');
+      const safeName = (playerName || 'player').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'player';
+      link.download = `${safeName}-garden-score.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.95);
+      link.click();
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text).split(' ');
+      let line = '';
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, y);
+          line = words[n] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, y);
+    }
+
+    function drawScoreFlowers(ctx) {
+      const stems = [1060, 1140, 1245, 1335, 1430];
+      stems.forEach((x, i) => {
+        const height = [165, 220, 260, 220, 165][i];
+        ctx.strokeStyle = '#457653';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x, 785);
+        ctx.bezierCurveTo(x - 12, 740, x - 5, 690, x, 785 - height);
+        ctx.stroke();
+
+        ctx.fillStyle = i % 2 ? '#78b881' : '#95ca92';
+        ctx.beginPath(); ctx.moveTo(x, 730 - i * 5); ctx.quadraticCurveTo(x - 34, 695 - i * 5, x - 44, 710 - i * 5); ctx.quadraticCurveTo(x - 20, 736 - i * 5, x, 734 - i * 5); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x, 700 - i * 6); ctx.quadraticCurveTo(x + 36, 675 - i * 6, x + 46, 688 - i * 6); ctx.quadraticCurveTo(x + 18, 716 - i * 6, x, 711 - i * 6); ctx.fill();
+
+        const flowerY = 785 - height;
+        ctx.fillStyle = '#fffef3';
+        ctx.beginPath();
+        ctx.moveTo(x - 12, flowerY + 18);
+        ctx.bezierCurveTo(x - 44, flowerY - 3, x - 42, flowerY - 52, x - 20, flowerY - 66);
+        ctx.bezierCurveTo(x - 10, flowerY - 38, x + 2, flowerY - 28, x + 3, flowerY - 20);
+        ctx.bezierCurveTo(x + 8, flowerY - 52, x + 28, flowerY - 70, x + 34, flowerY - 58);
+        ctx.bezierCurveTo(x + 38, flowerY - 22, x + 22, flowerY + 4, x - 12, flowerY + 18);
+        ctx.fill();
+        ctx.strokeStyle = '#cad8bb';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.strokeStyle = '#e2b447';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(x + 2, flowerY + 4);
+        ctx.quadraticCurveTo(x + 6, flowerY - 20, x + 6, flowerY - 44);
+        ctx.stroke();
+      });
+    }
+
+    function drawScoreButterflies(ctx) {
+      GAME_CONFIG.softSkills.forEach((skill, i) => {
+        const x = 1040 + (i * 95);
+        const y = 210 + (i % 2 ? 55 : 0);
+        drawButterfly(ctx, x, y, skill.color, 0.8);
+      });
+    }
+
+    function drawButterfly(ctx, x, y, color, scale) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = color;
+      ctx.strokeStyle = 'rgba(255,255,255,.7)';
+      ctx.lineWidth = 1.6;
+      const wings = [
+        [[-1,0],[-32,-40],[-60,-15],[-44,8],[-18,8],[-1,3]],
+        [[1,0],[32,-40],[60,-15],[44,8],[18,8],[1,3]],
+        [[-1,6],[-40,2],[-38,40],[-14,38],[-1,12]],
+        [[1,6],[40,2],[38,40],[14,38],[1,12]]
+      ];
+      wings.forEach(points => {
+        ctx.beginPath();
+        ctx.moveTo(points[0][0], points[0][1]);
+        for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.fillStyle = '#375c4a';
+      ctx.beginPath(); ctx.ellipse(0, 10, 4, 26, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -4, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#557462'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-1, -4); ctx.quadraticCurveTo(-10, -18, -14, -16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(1, -4); ctx.quadraticCurveTo(10, -18, 14, -16); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Events
+    $('player-name').addEventListener('input', validateStartForm);
+    $('player-cu').addEventListener('change', validateStartForm);
+    $('ready-btn').addEventListener('click', startGame);
+    $('submit-btn').addEventListener('click', checkPair);
+    $('next-btn').addEventListener('click', nextRound);
+    $('replay-btn').addEventListener('click', resetGame);
+    $('download-score-btn').addEventListener('click', downloadScorecard);
+
+    // Init
+    renderArchLeaves();
+    renderPlants();
+    renderGroundFlowers();
+    renderButterflies();
+    setTimerUI();
+    updatePlayerUI();
+    updateProgress();
+    validateStartForm();
   </script>
 </body>
 </html>
